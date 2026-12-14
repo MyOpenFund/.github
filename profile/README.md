@@ -13,20 +13,19 @@ For students, researchers, independent investors and small teams: anyone who wan
 - **Open data, ready to use.** Structured and unstructured data from official sources: central-bank decisions, minutes, speeches and reports; company filings from market regulators; company fundamentals extracted from those filings. Every item comes from the institution that published it, with its true date and its provenance, and a source that breaks or goes quiet is reported, never silently skipped.
 - **Facts as they were known.** Fundamentals are stored **point-in-time**: what was known, and when. A restatement does not rewrite history, so an analysis run "as of" a past date only sees what was public then.
 - **Search by meaning.** Ask a question and get the passages that answer it, with their source. Retrieval quality is measured against question sets with known answers, not assumed.
-- **Plain language, through MCP.** The [Model Context Protocol](https://modelcontextprotocol.io) is the open standard that lets an AI assistant use tools. Our MCP server turns the stack into tools for your assistant, your coding agent or a model running on your own machine: *"what did the central banks say about inflation last quarter?"*, *"compare the margins of these companies over ten years"*, *"find where this company discusses its debt"*. The assistant answers with dates, document identifiers and links to the originals. The tools are deterministic code: the same question on the same data returns the same facts.
+- **Market data** from the source you choose, open or paid, with your own account and under its terms, starting with US equities. MyOpenFund never redistributes prices: it brings the adapters, the point-in-time store and the checks against survivorship and look-ahead bias. The tools record each source's terms; following them is your responsibility.
+- **Plain language, through MCP.** The [Model Context Protocol](https://modelcontextprotocol.io) is the open standard that lets an AI assistant use tools. Our MCP server turns the stack into tools for your assistant, your coding agent or a model running on your own machine: *"what did the central banks say about inflation last quarter?"*, *"compare the margins of these companies over ten years"*, *"find where this company discusses its debt"*. The assistant answers with dates, document identifiers and links to the originals. The tools are deterministic code: the same question on the same data returns the same facts. Install it in one command (`uvx myopenfund-mcp`, on PyPI and in the official MCP Registry): it fetches filings, financial facts and, with your own key, prices on demand, without any of our infrastructure.
 
 ## What is coming
 
-- **Market data** from open, clearly licensed sources, starting with US equities.
 - **Strategies and portfolios**: systematic strategies backtested on point-in-time data, then portfolios with published positions. Contributors will add their own strategies as plugins once the first ones exist.
 - **Agents in production**: they watch every nightly download and processing run, notice a broken source, a volume that looks wrong or a document that does not match its description, investigate, and open an issue. **A human approves every change; agents never merge.**
-- **A public MCP** you install in one command, which fetches official data on demand without any of our infrastructure.
 
 Everything that uses a language model also runs on a local model: no part of the stack depends on a hosted AI.
 
-## Try it (coming with the V0, end of 2026)
+## Try it
 
-> This shows what the first public release is designed to do. It is not published yet.
+> Install the server, give it an SEC contact address and, for share prices, a free key from a supported price source.
 
 Add the MyOpenFund MCP server to any MCP-capable assistant, then ask, in plain language:
 
@@ -46,7 +45,7 @@ What happens behind the scenes:
 flowchart TD
   A["Official documents<br/>central banks · company filings · your corpus"] --> B["vault<br/>metadata database"]
   A --> C["open data store<br/>point-in-time facts"]
-  M["market data"] -.-> C
+  M["market data"] --> C
   B --> D["semantic search"]
   B --> E["MCP server<br/>tools for any AI assistant"]
   C --> E
@@ -64,13 +63,13 @@ Solid lines run today; dotted lines are being built.
 | Layer | Status |
 |---|---|
 | Central-bank documents | ✅ Live, refreshed nightly: about 40,000 documents from 61 of the 63 BIS member central banks |
-| Company filings | ✅ Live for the US (SEC EDGAR) · 🔨 Europe in progress |
+| Company filings | ✅ Live for the US (SEC EDGAR): 20 years of annual reports indexed for search · 🔨 Europe in progress |
 | Point-in-time fundamentals | ✅ Live for about 670 US issuers |
 | Metadata database | ✅ Live, one contract shared by every producer |
-| Semantic search | ✅ Live on central-bank policy documents · 🔨 company filings next |
-| MCP server | ✅ Running privately · 🔨 public install next |
+| Semantic search | ✅ Live on central-bank policy documents and US annual reports |
+| MCP server | ✅ Public: one-command install from PyPI, listed in the MCP Registry |
 | Agents | 🔨 Being built |
-| Market data | 🧭 Next |
+| Market data | ✅ Live for US equities (S&P 500, Nasdaq-100), updated every night, with your own source |
 | Strategies, backtests, portfolios | 🧭 Next |
 | Website | 💭 Later |
 
