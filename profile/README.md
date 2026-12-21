@@ -18,6 +18,8 @@ For students, researchers, independent investors and small teams: anyone who wan
 
 ## What is coming
 
+- **Macroeconomic data, every vintage.** Official series from the Federal Reserve (ALFRED/FRED), the US Treasury, the ECB, Eurostat, the Bundesbank and others, stored with each vintage and the moment it became public, plus release calendars, nowcasts and surprises. The code is on GitHub; the first real load is next.
+- **A research toolbox without hindsight**: test whether dated text (a speech, a filing) tells markets something new, with point-in-time views, honest statistics, placebos and a pre-registration gate that records the hypothesis before the result. The first version is on GitHub; a backtest engine is being designed on top of it.
 - **Strategies and portfolios**: systematic strategies backtested on point-in-time data, then portfolios with published positions. Contributors will add their own strategies as plugins once the first ones exist.
 - **Agents in production**: they watch every nightly download and processing run, notice a broken source, a volume that looks wrong or a document that does not match its description, investigate, and open an issue. **A human approves every change; agents never merge.**
 
@@ -46,11 +48,13 @@ flowchart TD
   A["Official documents<br/>central banks · company filings · your corpus"] --> B["vault<br/>metadata database"]
   A --> C["open data store<br/>point-in-time facts"]
   M["market data"] --> C
+  X["macro data"] -.-> C
   B --> D["semantic search"]
   B --> E["MCP server<br/>tools for any AI assistant"]
   C --> E
   D --> E
-  C -.-> S["strategies & backtests"]
+  C -.-> Q["research toolbox<br/>point-in-time tests"]
+  Q -.-> S["strategies & backtests"]
   E -.-> S
   S -.-> P["portfolios"]
   E -.-> G["agents<br/>watch, investigate, open issues"]
@@ -69,7 +73,9 @@ Solid lines run today; dotted lines are being built.
 | Semantic search | ✅ Live on central-bank policy documents and US annual reports |
 | MCP server | ✅ Public: one-command install from PyPI, listed in the MCP Registry |
 | Agents | 🔨 Being built |
-| Market data | ✅ Live for US equities (S&P 500, Nasdaq-100), updated every night, with your own source |
+| Market data | ✅ Live for US equities (S&P 500, Nasdaq-100), updated every night, with your own source · 🔨 US-listed ETFs in progress |
+| Macroeconomic data | 🔨 Code on GitHub (US and euro-area official sources, every vintage); first load next |
+| Research toolbox | 🔨 First version on GitHub; backtest engine being designed |
 | Strategies, backtests, portfolios | 🧭 Next |
 | Website | 💭 Later |
 
@@ -83,6 +89,9 @@ Solid lines run today; dotted lines are being built.
 | [open-data-store](https://github.com/MyOpenFund/open-data-store) | Point-in-time data store with a look-ahead-free reader |
 | [rag-engine](https://github.com/MyOpenFund/rag-engine) | Chunking, embeddings, filtered semantic search, evaluation sets |
 | [data-orchestrator](https://github.com/MyOpenFund/data-orchestrator) | Decides which documents get embedded, and records what was |
+| [market-data](https://github.com/MyOpenFund/market-data) | Market-data adapters for the source you choose, quality reports, nightly job |
+| [macro-data](https://github.com/MyOpenFund/macro-data) | Official macroeconomic series with every vintage and its publication time (being built) |
+| [quant-lab](https://github.com/MyOpenFund/quant-lab) | Research toolbox: point-in-time tests of what text tells markets (being built) |
 | [myopenfund-mcp](https://github.com/MyOpenFund/myopenfund-mcp) | MCP server over all of the above |
 | [myopenfund-agents](https://github.com/MyOpenFund/myopenfund-agents) | Agents that operate the stack and analyses for the user (being built) |
 
