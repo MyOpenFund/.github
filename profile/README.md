@@ -1,4 +1,4 @@
-# MyOpenFund
+<img alt="MyOpenFund. An open-source stack to build a fund. Behind the name, one dot per official central-bank document, by year." src="https://raw.githubusercontent.com/MyOpenFund/.github/main/brand/header.png" width="100%">
 
 **An open-source stack to build a fund, end to end. Or just the part you need.**
 
@@ -18,8 +18,8 @@ For students, researchers, independent investors and small teams: anyone who wan
 
 ## What is coming
 
-- **Macroeconomic data, every vintage.** Official series from the Federal Reserve (ALFRED/FRED), the US Treasury, the ECB, Eurostat, the Bundesbank and others, stored with each vintage and the moment it became public, plus release calendars, nowcasts and surprises. The code is on GitHub; the first real load is next.
-- **A research toolbox without hindsight**: test whether dated text (a speech, a filing) tells markets something new, with point-in-time views, honest statistics, placebos and a pre-registration gate that records the hypothesis before the result. The first version is on GitHub; a backtest engine is being designed on top of it.
+- **Macroeconomic data, every vintage.** Official series from the Federal Reserve (ALFRED/FRED), the US Treasury, the ECB, Eurostat, the Bundesbank and others, stored with each vintage and the moment it became public, plus release calendars, nowcasts and surprises. The first full load is done (1.7 million observations); daily updates are next.
+- **A research toolbox without hindsight**: test whether dated text (a speech, a filing) tells markets something new, with point-in-time views, honest statistics, placebos and a pre-registration gate that records the hypothesis before the result. The first version is on GitHub, with a backtest engine that counts every variant tried.
 - **Strategies and portfolios**: systematic strategies backtested on point-in-time data, then portfolios with published positions. Contributors will add their own strategies as plugins once the first ones exist.
 - **Agents in production**: they watch every nightly download and processing run, notice a broken source, a volume that looks wrong or a document that does not match its description, investigate, and open an issue. **A human approves every change; agents never merge.**
 
@@ -58,26 +58,30 @@ flowchart TD
   E -.-> S
   S -.-> P["portfolios"]
   E -.-> G["agents<br/>watch, investigate, open issues"]
+  classDef live fill:#10243a,stroke:#5aa5f5,color:#ffffff
+  classDef next fill:none,stroke:#257de0,stroke-width:3px
+  class A,B,C,D,E,M live
+  class X,Q,S,P,G next
 ```
 
-Solid lines run today; dotted lines are being built.
+Solid lines and dark boxes run today; dotted lines and blue outlines are being built.
 
 ## Where we are
 
 | Layer | Status |
 |---|---|
-| Central-bank documents | ✅ Live, refreshed nightly: about 40,000 documents from 61 of the 63 BIS member central banks |
-| Company filings | ✅ Live for the US (SEC EDGAR): 20 years of annual reports indexed for search · 🔨 Europe in progress |
-| Point-in-time fundamentals | ✅ Live for about 670 US issuers |
-| Metadata database | ✅ Live, one contract shared by every producer |
-| Semantic search | ✅ Live on central-bank policy documents and US annual reports |
-| MCP server | ✅ Public: one-command install from PyPI, listed in the MCP Registry |
-| Agents | 🔨 Being built |
-| Market data | ✅ Live for US equities (S&P 500, Nasdaq-100), updated every night, with your own source · 🔨 US-listed ETFs in progress |
-| Macroeconomic data | 🔨 Code on GitHub (US and euro-area official sources, every vintage); first load next |
-| Research toolbox | 🔨 First version on GitHub; backtest engine being designed |
-| Strategies, backtests, portfolios | 🧭 Next |
-| Website | 💭 Later |
+| Central-bank documents | Live, refreshed nightly: about 40,000 documents from 61 of the 63 BIS member central banks |
+| Company filings | Live for the US (SEC EDGAR): 20 years of annual reports indexed for search; Europe in progress |
+| Point-in-time fundamentals | Live for about 670 US issuers |
+| Metadata database | Live, one contract shared by every producer |
+| Semantic search | Live on central-bank policy documents and US annual reports |
+| MCP server | Public: one-command install from PyPI, listed in the MCP Registry |
+| Agents | Being built |
+| Market data | Live for US equities (S&P 500, Nasdaq-100), updated every night, with your own source; US-listed ETFs in progress |
+| Macroeconomic data | Being built. US and euro-area official sources, every vintage: first full load done; daily updates next |
+| Research toolbox | Being built. First version on GitHub, backtest engine included |
+| Strategies, backtests, portfolios | Next |
+| Website | Later |
 
 ## Repositories
 
