@@ -81,11 +81,11 @@ Solid lines run today; dotted lines are being built.
 
 ## Repositories
 
-| Repository | Role | PyPI package |
+| Repository | Role | PyPI packages |
 |---|---|---|
 | [central-bank-corpus](https://github.com/MyOpenFund/central-bank-corpus) | Official central-bank publications, per-bank manifests, nightly sync | No |
 | [company-corpus](https://github.com/MyOpenFund/company-corpus) | Company filings from regulators of record, and the facts extracted from them | [`myopenfund-company-corpus`](https://pypi.org/project/myopenfund-company-corpus/) |
-| [vault](https://github.com/MyOpenFund/vault) | Central metadata database and the shared documents contract | No |
+| [vault](https://github.com/MyOpenFund/vault) | Central metadata database and the shared documents contract | [`myopenfund-vault-contract`](https://pypi.org/project/myopenfund-vault-contract/), [`myopenfund-vault-query`](https://pypi.org/project/myopenfund-vault-query/) |
 | [open-data-store](https://github.com/MyOpenFund/open-data-store) | Point-in-time data store with a look-ahead-free reader | [`myopenfund-open-data-store`](https://pypi.org/project/myopenfund-open-data-store/) |
 | [rag-engine](https://github.com/MyOpenFund/rag-engine) | Chunking, embeddings, filtered semantic search, evaluation sets | [`myopenfund-rag-engine`](https://pypi.org/project/myopenfund-rag-engine/) |
 | [data-orchestrator](https://github.com/MyOpenFund/data-orchestrator) | Decides which documents get embedded, and records what was | No |
