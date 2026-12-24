@@ -11,7 +11,7 @@ For students, researchers, independent investors and small teams: anyone who wan
 ## What works today
 
 - **Open data, ready to use.** Structured and unstructured data from official sources: central-bank decisions, minutes, speeches and reports; company filings from market regulators; company fundamentals extracted from those filings. Every item comes from the institution that published it or, for central-bank speeches, from their official re-host at the BIS, with its date and its provenance. The rule is that a source that breaks or goes quiet is reported, never silently skipped; a few sources do not follow it yet.
-- **Facts as they were known.** Fundamentals are stored **point-in-time**: what was known, and when. A restatement does not rewrite history, so an analysis run "as of" a past date only sees what was public then.
+- **Facts as they were known.** Fundamentals are stored **point-in-time**: what was known, and when. A restatement does not rewrite history, so an analysis run "as of" a past date only sees what was public then. An example of why it matters: Microsoft reported $16.8bn of net income for fiscal 2016, then $20.5bn for the same year in its August 2018 report. A test set in 2017 that uses the second number is reading the future.
 - **Search by meaning.** Ask a question and get the passages that answer it, with their source. Retrieval quality is measured against question sets with known answers, not assumed.
 - **Market data** from the source you choose, open or paid, with your own account and under its terms, starting with US equities. MyOpenFund never redistributes prices: it brings the adapters, the point-in-time store and the checks against survivorship and look-ahead bias. The tools record each source's terms; following them is your responsibility.
 - **Plain language, through MCP.** The [Model Context Protocol](https://modelcontextprotocol.io) is the open standard that lets an AI assistant use tools. Our MCP server turns the stack into tools for your assistant, your coding agent or a model running on your own machine: *"what did the central banks say about inflation last quarter?"*, *"compare the margins of these companies over ten years"*, *"find where this company discusses its debt"*. The assistant answers with dates, document identifiers and links to the originals. The tools are deterministic code: the same question on the same data returns the same facts. Install it in one command (`uvx --from "myopenfund-mcp[companies,filings,market]" myopenfund-mcp serve`, on PyPI and in the official MCP Registry): it fetches filings, financial facts and, with your own key, prices on demand, without any of our infrastructure. Questions about central banks need the document vault, which you host yourself ([setup guide](https://github.com/MyOpenFund/myopenfund-mcp#readme)).
@@ -41,6 +41,16 @@ What happens behind the scenes:
 4. It searches the filings for the passages where management explains its spending and financing.
 5. It answers with a table, a chart and quotes, each linked to the original document and its filing date.
 
+## Reports
+
+What the stack finds has to be readable. We are drafting three formats: a macro note, a company note and a strategy report. They share one front page, built like the logo: the answer on top, what was measured and how we read it below, and an open blue pillar for what the report cannot settle. That last part is never left empty.
+
+[<img alt="Company note on Microsoft. Answer: from its own cash, and increasingly through leases, while its long-term debt shrinks." src="https://raw.githubusercontent.com/MyOpenFund/.github/main/brand/reports/company-front.png" width="100%">](https://github.com/MyOpenFund/.github/blob/main/brand/reports/company.png)
+
+[<img alt="Macro note on the euro area. Answer: the ECB has raised three times since June, and its rate is still below inflation." src="https://raw.githubusercontent.com/MyOpenFund/.github/main/brand/reports/macro-front.png" width="49%">](https://github.com/MyOpenFund/.github/blob/main/brand/reports/macro.png) [<img alt="Strategy report on a synthetic example. Answer: the signal finds something, trading it costs more than it earns." src="https://raw.githubusercontent.com/MyOpenFund/.github/main/brand/reports/strategy-front.png" width="49%">](https://github.com/MyOpenFund/.github/blob/main/brand/reports/strategy.png)
+
+These are worked examples, not views; click one to read it in full. The first two use official data from the SEC and the ECB, read on 24 December 2026. The third runs the real engine on invented prices.
+
 ## The stack
 
 ```mermaid
@@ -57,11 +67,13 @@ flowchart TD
   Q -.-> S["strategies & backtests"]
   E -.-> S
   S -.-> P["portfolios"]
+  C -.-> R["reports<br/>macro · company · strategy"]
+  Q -.-> R
   E -.-> G["agents<br/>watch, investigate, open issues"]
   classDef live fill:#10243a,stroke:#5aa5f5,color:#ffffff
   classDef next fill:none,stroke:#257de0,stroke-width:3px
   class A,B,C,D,E,M live
-  class X,Q,S,P,G next
+  class X,Q,S,P,G,R next
 ```
 
 Solid lines and dark boxes run today; dotted lines and blue outlines are being built.
@@ -81,6 +93,7 @@ Solid lines and dark boxes run today; dotted lines and blue outlines are being b
 | Macroeconomic data | Being built. US and euro-area official sources, every vintage: first full load done; daily updates next |
 | Research toolbox | Being built. First version on GitHub, backtest engine included |
 | Strategies, backtests, portfolios | Next |
+| Reports | Being built. Three formats drafted; connecting them to the data is next |
 | Website | Later |
 
 ## Repositories
@@ -95,7 +108,7 @@ Solid lines and dark boxes run today; dotted lines and blue outlines are being b
 | [data-orchestrator](https://github.com/MyOpenFund/data-orchestrator) | Decides which documents get embedded, and records what was |
 | [market-data](https://github.com/MyOpenFund/market-data) | Market-data adapters for the source you choose, quality reports, nightly job |
 | [macro-data](https://github.com/MyOpenFund/macro-data) | Official macroeconomic series with every vintage and its publication time (being built) |
-| [quant-lab](https://github.com/MyOpenFund/quant-lab) | Research toolbox: point-in-time tests of what text tells markets (being built) |
+| [quant-lab](https://github.com/MyOpenFund/quant-lab) | Research toolbox: point-in-time tests of dated text, and backtests that count every variant tried (being built) |
 | [myopenfund-mcp](https://github.com/MyOpenFund/myopenfund-mcp) | MCP server over all of the above |
 | [myopenfund-agents](https://github.com/MyOpenFund/myopenfund-agents) | Agents that operate the stack and analyses for the user (being built) |
 
