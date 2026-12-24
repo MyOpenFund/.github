@@ -12,13 +12,13 @@ For students, researchers, independent investors and small teams: anyone who wan
 
 - **Open data, ready to use.** Structured and unstructured data from official sources: central-bank decisions, minutes, speeches and reports; company filings from market regulators; company fundamentals extracted from those filings. Every item comes from the institution that published it or, for central-bank speeches, from their official re-host at the BIS, with its date and its provenance. The rule is that a source that breaks or goes quiet is reported, never silently skipped; a few sources do not follow it yet.
 - **Facts as they were known.** Fundamentals are stored **point-in-time**: what was known, and when. A restatement does not rewrite history, so an analysis run "as of" a past date only sees what was public then.
-- **Search by meaning.** Ask a question and get the passages that answer it, with their source. Retrieval quality is measured against question sets with known answers, not assumed.
+- **Search by meaning.** Ask a question and get the passages that answer it, with their source. Retrieval quality is measured against question sets with known answers, not assumed. It also runs from an index on your own disk, without a server.
 - **Market data** from the source you choose, open or paid, with your own account and under its terms, starting with US equities. MyOpenFund never redistributes prices: it brings the adapters, the point-in-time store and the checks against survivorship and look-ahead bias. The tools record each source's terms; following them is your responsibility.
-- **Plain language, through MCP.** The [Model Context Protocol](https://modelcontextprotocol.io) is the open standard that lets an AI assistant use tools. Our MCP server turns the stack into tools for your assistant, your coding agent or a model running on your own machine: *"what did the central banks say about inflation last quarter?"*, *"compare the margins of these companies over ten years"*, *"find where this company discusses its debt"*. The assistant answers with dates, document identifiers and links to the originals. The tools are deterministic code: the same question on the same data returns the same facts. Install it in one command (`uvx --from "myopenfund-mcp[companies,filings,market]" myopenfund-mcp serve`, on PyPI and in the official MCP Registry): it fetches filings, financial facts and, with your own key, prices on demand, without any of our infrastructure. Questions about central banks need the document vault, which you host yourself ([setup guide](https://github.com/MyOpenFund/myopenfund-mcp#readme)).
+- **Plain language, through MCP.** The [Model Context Protocol](https://modelcontextprotocol.io) is the open standard that lets an AI assistant use tools. Our MCP server turns the stack into tools for your assistant, your coding agent or a model running on your own machine: *"what did the central banks say about inflation last quarter?"*, *"compare the margins of these companies over ten years"*, *"find where this company discusses its debt"*. The assistant answers with dates, document identifiers and links to the originals. The tools are deterministic code: the same question on the same data returns the same facts. The server also ships eight Agent Skills, short instructions for common analyst work such as a company tear sheet, an earnings update or a fact-check. Install it in one command (`uvx --from "myopenfund-mcp[companies,filings,market]" myopenfund-mcp serve`, on PyPI and in the official MCP Registry): it fetches filings, financial facts and, with your own key, prices on demand, without any of our infrastructure. Questions about central banks need the document vault, which you host yourself ([setup guide](https://github.com/MyOpenFund/myopenfund-mcp#readme)).
 
 ## What is coming
 
-- **Macroeconomic data, every vintage.** Official series from the Federal Reserve (ALFRED/FRED), the US Treasury, the ECB, Eurostat, the Bundesbank and others, stored with each vintage and the moment it became public, plus release calendars, nowcasts and surprises. The first full load is done (1.7 million observations); daily updates are next.
+- **Macroeconomic data, every vintage.** Official series from the Federal Reserve (ALFRED/FRED), the US Treasury, the ECB, Eurostat, the Bundesbank and others, stored with each vintage and the moment it became public, plus release calendars, nowcasts and surprises. The first full load is done (1.7 million observations from 12 sources); daily updates are next. You can already pull a series as it was known on a given day, without a store.
 - **A research toolbox without hindsight**: test whether dated text (a speech, a filing) tells markets something new, with point-in-time views, honest statistics, placebos and a pre-registration gate that records the hypothesis before the result. The first version is on GitHub, with a backtest engine that counts every variant tried.
 - **Strategies and portfolios**: systematic strategies backtested on point-in-time data, then portfolios with published positions. Contributors will add their own strategies as plugins once the first ones exist.
 - **Agents in production**: they watch every nightly download and processing run, notice a broken source, a volume that looks wrong or a document that does not match its description, investigate, and open an issue. **A human approves every change; agents never merge.**
@@ -67,13 +67,13 @@ Solid lines run today; dotted lines are being built.
 | Layer | Status |
 |---|---|
 | Central-bank documents | Live, refreshed nightly: about 40,000 documents from 61 of the 63 BIS member central banks |
-| Company filings | Live for the US (SEC EDGAR): 20 years of annual reports indexed for search; Europe in progress |
+| Company filings | Live for the US (SEC EDGAR): 20 years of annual reports indexed for search. Experimental for listed companies in 14 European jurisdictions and for 8 national business registers |
 | Point-in-time fundamentals | Live for about 670 US issuers |
 | Metadata database | Live, one contract shared by every producer |
 | Semantic search | Live on central-bank policy documents and US annual reports |
 | MCP server | Public: one-command install from PyPI, listed in the MCP Registry |
-| Agents | Being built |
-| Market data | Live for US equities (S&P 500, Nasdaq-100), updated every night, with your own source; US-listed ETFs in progress |
+| Agents | Being built. The nightly triage and its test bench work; it does not open issues yet |
+| Market data | Live for US equities (S&P 500, Nasdaq-100), updated every night, with your own source. Index members since 2015 and a catalogue of 120 US-listed ETFs are in the code, not released yet |
 | Macroeconomic data | Being built. US and euro-area official sources, every vintage: first full load done; daily updates next |
 | Research toolbox | Being built. First version on GitHub, backtest engine included |
 | Strategies, backtests, portfolios | Next |
@@ -81,19 +81,21 @@ Solid lines run today; dotted lines are being built.
 
 ## Repositories
 
-| Repository | Role |
-|---|---|
-| [central-bank-corpus](https://github.com/MyOpenFund/central-bank-corpus) | Official central-bank publications, per-bank manifests, nightly sync |
-| [company-corpus](https://github.com/MyOpenFund/company-corpus) | Company filings from regulators of record, and the facts extracted from them |
-| [vault](https://github.com/MyOpenFund/vault) | Central metadata database and the shared documents contract |
-| [open-data-store](https://github.com/MyOpenFund/open-data-store) | Point-in-time data store with a look-ahead-free reader |
-| [rag-engine](https://github.com/MyOpenFund/rag-engine) | Chunking, embeddings, filtered semantic search, evaluation sets |
-| [data-orchestrator](https://github.com/MyOpenFund/data-orchestrator) | Decides which documents get embedded, and records what was |
-| [market-data](https://github.com/MyOpenFund/market-data) | Market-data adapters for the source you choose, quality reports, nightly job |
-| [macro-data](https://github.com/MyOpenFund/macro-data) | Official macroeconomic series with every vintage and its publication time (being built) |
-| [quant-lab](https://github.com/MyOpenFund/quant-lab) | Research toolbox: point-in-time tests of dated text, and backtests that count every variant tried (being built) |
-| [myopenfund-mcp](https://github.com/MyOpenFund/myopenfund-mcp) | MCP server over all of the above |
-| [myopenfund-agents](https://github.com/MyOpenFund/myopenfund-agents) | Agents that operate the stack and analyses for the user (being built) |
+| Repository | Role | PyPI package |
+|---|---|---|
+| [central-bank-corpus](https://github.com/MyOpenFund/central-bank-corpus) | Official central-bank publications, per-bank manifests, nightly sync | No |
+| [company-corpus](https://github.com/MyOpenFund/company-corpus) | Company filings from regulators of record, and the facts extracted from them | [`myopenfund-company-corpus`](https://pypi.org/project/myopenfund-company-corpus/) |
+| [vault](https://github.com/MyOpenFund/vault) | Central metadata database and the shared documents contract | No |
+| [open-data-store](https://github.com/MyOpenFund/open-data-store) | Point-in-time data store with a look-ahead-free reader | [`myopenfund-open-data-store`](https://pypi.org/project/myopenfund-open-data-store/) |
+| [rag-engine](https://github.com/MyOpenFund/rag-engine) | Chunking, embeddings, filtered semantic search, evaluation sets | [`myopenfund-rag-engine`](https://pypi.org/project/myopenfund-rag-engine/) |
+| [data-orchestrator](https://github.com/MyOpenFund/data-orchestrator) | Decides which documents get embedded, and records what was | No |
+| [market-data](https://github.com/MyOpenFund/market-data) | Market-data adapters for the source you choose, quality reports, nightly job | [`myopenfund-market-data`](https://pypi.org/project/myopenfund-market-data/) |
+| [macro-data](https://github.com/MyOpenFund/macro-data) | Official macroeconomic series with every vintage and its publication time (being built) | No |
+| [quant-lab](https://github.com/MyOpenFund/quant-lab) | Research toolbox: point-in-time tests of dated text, and backtests that count every variant tried (being built) | No |
+| [myopenfund-mcp](https://github.com/MyOpenFund/myopenfund-mcp) | MCP server over all of the above | [`myopenfund-mcp`](https://pypi.org/project/myopenfund-mcp/) |
+| [myopenfund-agents](https://github.com/MyOpenFund/myopenfund-agents) | Agents that operate the stack and analyses for the user (being built) | No |
+
+Install the others from GitHub. Strategies and infrastructure live in private repositories.
 
 ## Built by
 
