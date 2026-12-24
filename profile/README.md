@@ -81,21 +81,21 @@ Solid lines run today; dotted lines are being built.
 
 ## Repositories
 
-| Repository | Role | PyPI package |
+| Repository | Role | Packages |
 |---|---|---|
-| [central-bank-corpus](https://github.com/MyOpenFund/central-bank-corpus) | Official central-bank publications, per-bank manifests, nightly sync | No |
-| [company-corpus](https://github.com/MyOpenFund/company-corpus) | Company filings from regulators of record, and the facts extracted from them | [`myopenfund-company-corpus`](https://pypi.org/project/myopenfund-company-corpus/) |
-| [vault](https://github.com/MyOpenFund/vault) | Central metadata database and the shared documents contract | No |
-| [open-data-store](https://github.com/MyOpenFund/open-data-store) | Point-in-time data store with a look-ahead-free reader | [`myopenfund-open-data-store`](https://pypi.org/project/myopenfund-open-data-store/) |
-| [rag-engine](https://github.com/MyOpenFund/rag-engine) | Chunking, embeddings, filtered semantic search, evaluation sets | [`myopenfund-rag-engine`](https://pypi.org/project/myopenfund-rag-engine/) |
-| [data-orchestrator](https://github.com/MyOpenFund/data-orchestrator) | Decides which documents get embedded, and records what was | No |
-| [market-data](https://github.com/MyOpenFund/market-data) | Market-data adapters for the source you choose, quality reports, nightly job | [`myopenfund-market-data`](https://pypi.org/project/myopenfund-market-data/) |
-| [macro-data](https://github.com/MyOpenFund/macro-data) | Official macroeconomic series with every vintage and its publication time (being built) | No |
-| [quant-lab](https://github.com/MyOpenFund/quant-lab) | Research toolbox: point-in-time tests of dated text, and backtests that count every variant tried (being built) | No |
-| [myopenfund-mcp](https://github.com/MyOpenFund/myopenfund-mcp) | MCP server over all of the above | [`myopenfund-mcp`](https://pypi.org/project/myopenfund-mcp/) |
-| [myopenfund-agents](https://github.com/MyOpenFund/myopenfund-agents) | Agents that operate the stack and analyses for the user (being built) | No |
+| [central-bank-corpus](https://github.com/MyOpenFund/central-bank-corpus) | Official central-bank publications, per-bank manifests, nightly sync | Docker: [`ghcr.io/myopenfund/central-bank-corpus`](https://github.com/MyOpenFund/central-bank-corpus/pkgs/container/central-bank-corpus) |
+| [company-corpus](https://github.com/MyOpenFund/company-corpus) | Company filings from regulators of record, and the facts extracted from them | PyPI: [`myopenfund-company-corpus`](https://pypi.org/project/myopenfund-company-corpus/) |
+| [vault](https://github.com/MyOpenFund/vault) | Central metadata database and the shared documents contract | PyPI: [`myopenfund-vault-contract`](https://pypi.org/project/myopenfund-vault-contract/), [`myopenfund-vault-query`](https://pypi.org/project/myopenfund-vault-query/) |
+| [open-data-store](https://github.com/MyOpenFund/open-data-store) | Point-in-time data store with a look-ahead-free reader | PyPI: [`myopenfund-open-data-store`](https://pypi.org/project/myopenfund-open-data-store/) |
+| [rag-engine](https://github.com/MyOpenFund/rag-engine) | Chunking, embeddings, filtered semantic search, evaluation sets | PyPI: [`myopenfund-rag-engine`](https://pypi.org/project/myopenfund-rag-engine/) |
+| [data-orchestrator](https://github.com/MyOpenFund/data-orchestrator) | Decides which documents get embedded, and records what was | None yet |
+| [market-data](https://github.com/MyOpenFund/market-data) | Market-data adapters for the source you choose, quality reports, nightly job | PyPI: [`myopenfund-market-data`](https://pypi.org/project/myopenfund-market-data/)<br/>Docker: [`ghcr.io/myopenfund/market-data`](https://github.com/MyOpenFund/market-data/pkgs/container/market-data) |
+| [macro-data](https://github.com/MyOpenFund/macro-data) | Official macroeconomic series with every vintage and its publication time (being built) | Docker: [`ghcr.io/myopenfund/macro-data`](https://github.com/MyOpenFund/macro-data/pkgs/container/macro-data) |
+| [quant-lab](https://github.com/MyOpenFund/quant-lab) | Research toolbox: point-in-time tests of dated text, and backtests that count every variant tried (being built) | None yet |
+| [myopenfund-mcp](https://github.com/MyOpenFund/myopenfund-mcp) | MCP server over all of the above | PyPI: [`myopenfund-mcp`](https://pypi.org/project/myopenfund-mcp/) |
+| [myopenfund-agents](https://github.com/MyOpenFund/myopenfund-agents) | Agents that operate the stack and analyses for the user (being built) | None yet |
 
-Install the others from GitHub. Strategies and infrastructure live in private repositories.
+Repositories without a package run from their source. Strategies and infrastructure live in private repositories.
 
 ## Built by
 
