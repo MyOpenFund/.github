@@ -7,7 +7,6 @@
 | `myopenfund-avatar.png` | Organisation picture |
 | `social-preview.png` | Link preview of each repository, 1280 × 640 |
 | `header.png` | Header of the organisation page |
-| `reports/` | The three example reports: front page and full page |
 | `tokens.json` | Colours and type |
 
 The third pillar stays open and blue: it is the part each user plugs in. Do not fill it, recolour it, stretch the logo or add a shadow. Leave a margin around the logo at least as high as its top bar.
